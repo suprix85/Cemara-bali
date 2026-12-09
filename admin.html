@@ -429,8 +429,15 @@ async function simpanPasswordBaru(){
   el("bagianLogin").classList.remove("hidden");
   el("passwordLogin").value="";
 }
+
 /* LOGIN */
 async function masuk(){
+
+if(sedangPemulihanPassword){
+  info("pesanLogin","Selesaikan pemulihan password terlebih dahulu.","error");
+  return;
+}
+
 const email=el("emailLogin").value.trim();
 const password=el("passwordLogin").value;
 info("pesanLogin","Memeriksa login...");
@@ -440,11 +447,13 @@ const {data,error}=await db.auth.signInWithPassword({email,password});
 el("btnLogin").disabled=false;
 
 if(error){
-info("pesanLogin","Login gagal: "+error.message,"error");
-return;
+  info("pesanLogin","Login gagal: "+error.message,"error");
+  return;
 }
+
 await tampilkanDashboard(data.user);
 }
+
 
 async function periksaLogin(){
 const {data}=await db.auth.getSession();
