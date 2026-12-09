@@ -1396,9 +1396,9 @@ async function hapusPengumuman(id){
 /* MULAI */
 el("tanggalAnggota").value=new Date().toISOString().slice(0,10);
 
-if(!location.hash.includes("type=recovery")){
-  periksaLogin();
-}
+
+// Sesi awal ditangani oleh INITIAL_SESSION
+// Pemulihan password ditangani oleh PASSWORD_RECOVERY
 </script>
 </body>
 </html>
