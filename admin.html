@@ -1385,7 +1385,10 @@ async function hapusPengumuman(id){
 
 /* MULAI */
 el("tanggalAnggota").value=new Date().toISOString().slice(0,10);
-periksaLogin();
+
+if(!location.hash.includes("type=recovery")){
+  periksaLogin();
+}
 </script>
 </body>
 </html>
