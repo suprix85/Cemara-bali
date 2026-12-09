@@ -326,10 +326,13 @@ const URL_SUPABASE="https://epyxdvxgcgxgsvrkpsid.supabase.co";
 const KEY_SUPABASE="sb_publishable_BrT9hySkfHZwBhCtYRRyUw_VZqpa1U9";
 const db=window.supabase.createClient(URL_SUPABASE,KEY_SUPABASE);
 const BUCKET="cemara-bali";
-let sedangPemulihanPassword = false;
 
-db.auth.onAuthStateChange((event, session)=>{
-  if(event === "PASSWORD_RECOVERY"){
+let sedangPemulihanPassword =
+  /type=recovery/i.test(location.hash + location.search);
+
+db.auth.onAuthStateChange((event, session) => {
+
+  if (event === "PASSWORD_RECOVERY") {
     sedangPemulihanPassword = true;
 
     el("bagianLogin").classList.add("hidden");
@@ -338,15 +341,28 @@ db.auth.onAuthStateChange((event, session)=>{
 
     el("passwordBaru").value = "";
     el("ulangPasswordBaru").value = "";
+    info("pesanPasswordBaru", "Silakan buat password baru.");
+    return;
   }
 
-  if(event === "SIGNED_OUT"){
+  if (event === "INITIAL_SESSION" && session?.user) {
+    if (!sedangPemulihanPassword) {
+      setTimeout(() => {
+        if (!sedangPemulihanPassword) {
+          tampilkanDashboard(session.user);
+        }
+      }, 0);
+    }
+  }
+
+  if (event === "SIGNED_OUT") {
     sedangPemulihanPassword = false;
     el("dashboard").classList.add("hidden");
     el("bagianPasswordBaru").classList.add("hidden");
     el("bagianLogin").classList.remove("hidden");
   }
 });
+
 const LOGO_DEFAULT="https://raw.githubusercontent.com/suprix85/Cemara-bali/main/file_000000001f0882118f78aeffab8326df.png";
 
 let dataAnggota=[];
