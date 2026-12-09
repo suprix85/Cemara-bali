@@ -326,11 +326,25 @@ const URL_SUPABASE="https://epyxdvxgcgxgsvrkpsid.supabase.co";
 const KEY_SUPABASE="sb_publishable_BrT9hySkfHZwBhCtYRRyUw_VZqpa1U9";
 const db=window.supabase.createClient(URL_SUPABASE,KEY_SUPABASE);
 const BUCKET="cemara-bali";
+let sedangPemulihanPassword = false;
+
 db.auth.onAuthStateChange((event, session)=>{
-  if(event==="PASSWORD_RECOVERY"){
+  if(event === "PASSWORD_RECOVERY"){
+    sedangPemulihanPassword = true;
+
     el("bagianLogin").classList.add("hidden");
     el("dashboard").classList.add("hidden");
     el("bagianPasswordBaru").classList.remove("hidden");
+
+    el("passwordBaru").value = "";
+    el("ulangPasswordBaru").value = "";
+  }
+
+  if(event === "SIGNED_OUT"){
+    sedangPemulihanPassword = false;
+    el("dashboard").classList.add("hidden");
+    el("bagianPasswordBaru").classList.add("hidden");
+    el("bagianLogin").classList.remove("hidden");
   }
 });
 const LOGO_DEFAULT="https://raw.githubusercontent.com/suprix85/Cemara-bali/main/file_000000001f0882118f78aeffab8326df.png";
