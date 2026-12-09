@@ -366,7 +366,39 @@ if(a.Foto_url)return urlFile(a.Foto_url);
 if(a.Foto_path)return urlFile(a.Foto_path);
 return "";
 }
+async function simpanPasswordBaru(){
+  const password=el("passwordBaru").value;
+  const ulang=el("ulangPasswordBaru").value;
 
+  if(password.length<6){
+    info("pesanPasswordBaru","Password minimal 6 karakter.","error");
+    return;
+  }
+
+  if(password!==ulang){
+    info("pesanPasswordBaru","Kedua password tidak sama.","error");
+    return;
+  }
+
+  info("pesanPasswordBaru","Menyimpan password...");
+
+  const {error}=await db.auth.updateUser({
+    password:password
+  });
+
+  if(error){
+    info("pesanPasswordBaru","Gagal: "+error.message,"error");
+    return;
+  }
+
+  info("pesanPasswordBaru","Password berhasil diperbarui. Silakan login kembali.","success");
+
+  await db.auth.signOut();
+
+  el("bagianPasswordBaru").classList.add("hidden");
+  el("bagianLogin").classList.remove("hidden");
+  el("passwordLogin").value="";
+}
 /* LOGIN */
 async function masuk(){
 const email=el("emailLogin").value.trim();
