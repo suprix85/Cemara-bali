@@ -469,12 +469,6 @@ await muatDokumen();
 await muatPilihanAlbum();
 await muatGaleriAdmin();
 
-db.auth.onAuthStateChange((event)=>{
-if(event==="SIGNED_OUT"){
-el("dashboard").classList.add("hidden");
-el("bagianLogin").classList.remove("hidden");
-}
-});
   
 }
 /* DATA ANGGOTA */
