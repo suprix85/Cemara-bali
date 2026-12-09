@@ -115,7 +115,17 @@ alt="Logo CEMARA BALI">
 <button onclick="masuk()" id="btnLogin">MASUK</button>
 <p id="pesanLogin" class="msg"></p>
 </section>
+<section class="card hidden" id="bagianPasswordBaru">
+  <h3>BUAT PASSWORD BARU</h3>
+  <label>Password Baru</label>
+  <input type="password" id="passwordBaru" placeholder="Minimal 6 karakter">
 
+  <label>Ulangi Password Baru</label>
+  <input type="password" id="ulangPasswordBaru" placeholder="Ulangi password">
+
+  <button onclick="simpanPasswordBaru()">SIMPAN PASSWORD BARU</button>
+  <p id="pesanPasswordBaru" class="msg"></p>
+</section>
 <div id="dashboard" class="hidden">
 
 <section class="card">
