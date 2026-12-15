@@ -936,21 +936,24 @@ footer p {color:#d9f99d}
   display:flex;
   justify-content:center;
   align-items:center;
-  gap:15px;
+  gap:10px;
   margin:22px auto;
-  flex-wrap:wrap;
+  flex-wrap:nowrap;
+  max-width:450px;
 }
 
 .sosial-cemara a {
   display:inline-flex;
+  flex:1;
+  min-width:0;
   align-items:center;
   justify-content:center;
-  gap:9px;
-  padding:11px 20px;
+  gap:7px;
+  padding:11px 8px;
   border-radius:30px;
   color:white;
   text-decoration:none;
-  font-size:13px;
+  font-size:12px;
   font-weight:700;
   transition:.3s;
 }
@@ -958,6 +961,10 @@ footer p {color:#d9f99d}
 .sosial-cemara a:hover {
   transform:translateY(-3px);
   opacity:.9;
+}
+
+.sosial-youtube {
+  background:#ff0000;
 }
 
 .sosial-facebook {
@@ -969,10 +976,12 @@ footer p {color:#d9f99d}
 }
 
 .sosial-cemara svg {
-  width:21px;
-  height:21px;
+  width:19px;
+  height:19px;
   fill:white;
+  flex-shrink:0;
 }
+
 
 </style>
 </head>
