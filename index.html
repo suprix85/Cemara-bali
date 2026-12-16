@@ -2170,31 +2170,39 @@ async function tampilkanVideoYouTube() {
       return;
     }
 
-    wadah.innerHTML = data.items.map(item => {
-      const judul = item.snippet.title;
-      const videoId = item.snippet.resourceId.videoId;
-      const thumbnail =
-        item.snippet.thumbnails.medium.url;
+    const item = data.items[0];
+const judul = item.snippet.title;
+const videoId = item.snippet.resourceId.videoId;
+const thumbnail = item.snippet.thumbnails.high?.url
+  || item.snippet.thumbnails.medium.url;
 
-      return `
-        <div class="kartu">
-          <a href="https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}"
-             target="_blank" rel="noopener noreferrer">
-            <img src="${thumbnail}" alt="Thumbnail video"
-                 loading="lazy">
-          </a>
-          <h3>${judul.replace(/[&<>"']/g, c => ({
-            "&":"&amp;","<":"&lt;",">":"&gt;",
-            '"':"&quot;","'":"&#39;"
-          })[c])}</h3>
-          <a class="tombol"
-             href="https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}"
-             target="_blank" rel="noopener noreferrer">
-             Tonton Video
-          </a>
-        </div>
-      `;
-    }).join("");
+const linkVideo =
+  `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
+
+wadah.innerHTML = `
+  <a href="${linkVideo}"
+     target="_blank"
+     rel="noopener noreferrer">
+    <img src="${thumbnail}"
+         alt="Video terbaru CEMARA BALI"
+         loading="lazy"
+         style="width:100%;border-radius:9px">
+  </a>
+
+  <p style="font-size:12px;font-weight:600;line-height:1.5">
+    ${judul.replace(/[&<>"']/g, c => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",
+      '"':"&quot;","'":"&#39;"
+    })[c])}
+  </p>
+
+  <a class="tombol"
+     href="${linkVideo}"
+     target="_blank"
+     rel="noopener noreferrer">
+     TONTON DI YOUTUBE
+  </a>
+`;
 
   } catch(error) {
     console.error("YouTube:", error);
